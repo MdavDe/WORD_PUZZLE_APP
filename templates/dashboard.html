@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-start">
+  <div class="card shadow p-4" style="width: 400px; margin-top: 50px;">
+    <h3 class="text-center mb-3">Welcome, {{ session['user'] }}</h3>
+    <p class="text-center">Score: <strong>{{ score }}</strong></p>
+
+    <h5 class="text-center mb-2">Unscramble this word:</h5>
+    <h2 class="text-center mb-3">{{ scrambled }}</h2>
+
+    <form method="POST">
+      <input type="hidden" name="correct_word" value="{{ word }}">
+      <input type="text" name="guess" class="form-control mb-2" placeholder="Your guess" required>
+      <button type="submit" class="btn btn-success w-100">Submit</button>
+    </form>
+
+    {% if message %}
+      <div class="alert mt-3 {% if 'Correct' in message %}alert-success{% else %}alert-danger{% endif %}">
+        {{ message }}
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
